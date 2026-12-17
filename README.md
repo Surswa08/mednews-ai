@@ -1,11 +1,6 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# mednews-ai
-Latest medical explorations
-=======
-=======
->>>>>>> 46e251a (adding graph rag based explorer)
-# MedNews AI — Dockerized MVP
+
+
+# MedNews AI 
 
 A modular medical research and news intelligence aggregator using:
 - Official/public source APIs: PubMed (NCBI E-utilities), Europe PMC, openFDA, ClinicalTrials.gov
@@ -313,7 +308,3 @@ curl http://localhost:8080/articles
 - Add authentication/admin controls for editorial actions.
 - Add a correction/takedown workflow and privacy notice.
 - Add integration tests and source-specific licence review before public launch.
-<<<<<<< HEAD
->>>>>>> 46e251a (adding graph rag based explorer)
-=======
->>>>>>> 46e251a (adding graph rag based explorer)
