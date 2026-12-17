@@ -81,29 +81,6 @@ flowchart LR
 
 The ingestion pipeline fetches records through the source adapters, deduplicates and merges them with the existing feed, then asks the configured AI provider for summaries and graph metadata. The feed is stored as JSON locally or in Google Cloud Storage. FastAPI serves the feed and handles GraphRAG questions; retrieval uses keyword/entity matching over the stored graph metadata and supporting articles before asking the AI provider to formulate an answer. The Streamlit UI calls the API. FastMCP exposes the source adapters as tools for MCP clients. No separate graph database or vector store is required. Ollama is the default AI provider; Vertex AI is also supported. Answers are informational, sourced from the indexed feed, and are not medical advice.
 
-## Project layout
-
-```text
-mednews-ai/
-├── mednews/
-│   ├── adapters/          # one adapter per source
-│   ├── ai/                 # provider interface and local/cloud integrations
-│   ├── api/                # public FastAPI service
-│   ├── graphrag.py         # local entity graph retrieval and grounded Q&A
-│   ├── pipeline/           # ingestion and orchestration
-│   ├── schemas/            # normalized article schema
-│   ├── mcp_server.py       # internal FastMCP tools
-│   ├── settings.py
-│   └── storage.py
-├── tests/
-├── Dockerfile.api
-├── Dockerfile.job
-├── Dockerfile.streamlit
-├── docker-compose.yml
-├── requirements.txt
-├── .env.example
-└── .dockerignore
-```
 
 ## 1. Prerequisites
 
@@ -127,10 +104,6 @@ Configure `.env`:
 - `NCBI_API_KEY` (optional; increases NCBI request throughput)
 
 On macOS, start Docker Desktop and wait for it to report that Docker is running. Verify the daemon is available:
-
-```bash
-docker info
-```
 
 Start the API, Streamlit, and Ollama services:
 
